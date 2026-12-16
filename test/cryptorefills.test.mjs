@@ -86,7 +86,7 @@ before(async () => {
 after(async () => {
   procs.forEach((p) => p.kill()); servers.forEach((s) => s.close());
   await new Promise((r) => setTimeout(r, 200));
-  fs.rmSync('data/vc-a-' + PA, { recursive: true, force: true }); fs.rmSync('public/pq', { recursive: true, force: true });
+  fs.rmSync('data/vc-a-' + PA, { recursive: true, force: true });
 });
 
 function client(base) {

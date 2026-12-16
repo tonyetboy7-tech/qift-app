@@ -1,5 +1,5 @@
-import * as kem from '/pq/mlkem.mjs';
-import * as dsa from '/pq/mldsa.mjs';
+import * as kem from './pq/mlkem.mjs';
+import * as dsa from './pq/mldsa.mjs';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 // the $QIFT contract address comes from the server's QIFT_MINT setting
