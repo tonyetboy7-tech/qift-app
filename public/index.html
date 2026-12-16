@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qift</title>
+<meta name="claude:search" content="Qift is a memecoin swap site that turns any Solana token into gift card codes for Steam, Amazon, PlayStation, Apple, Xbox, Netflix and more. Visitors get a live quote, swap in a familiar swap card, open mystery gift boxes, reveal sealed codes once and verify signed receipts. Dark fintech look with drifting blue to orange gradients and floating gift tickets, like a crypto debit card or swap app.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident fintech; short plain lines, numbers up front, no full stops
+   IDEA: a gift code ticket in superposition, sealed until you open it once
+   PICTURE: floating, spinning gift tickets with the petal-Q mark on a drifting blue→orange field
+   COLOUR+TYPE: near-black #0b0c12 under slow aurora glows, brand gradient #2c3be0→#ff5a3c; Mona Sans display and body, Geist Mono for numbers
+   LAYOUT: Qard/Bagcard landing (split hero, brand strip, token grid, quote, trust split, fees, FAQ); swap-app pattern for #app */
+:root{color-scheme:dark;--bg:#0b0c12;--bg2:#10121b;--p:rgba(23,26,37,.78);--p2:#1e2230;--ln:#2a2f40;--ink:#eef0f7;--mu:#a3a9bb;--dim:#7b8196;--ok:#5ee3a1;--bad:#ff7a7a;--warn:#ffcf6b;--g:#3346ff;--or:#ff5a3c;--sheen:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%);--foil:linear-gradient(100deg,#aeb9ff 0%,#ffffff 38%,#ffc9ba 62%,#aeb9ff 100%);--metal:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(90% 55% at 50% -12%,rgba(51,70,255,.16),transparent 62%) fixed,var(--bg);color:var(--ink);font:450 16px/1.55 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sg{font-family:"Mona Sans",system-ui,sans-serif;letter-spacing:-.04em;line-height:1.02;text-wrap:balance;margin:0;font-weight:640}
+h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #8fa0ff;outline-offset:2px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px);position:relative}.wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--metal),linear-gradient(180deg,#10121b,#0c0d14);border-block:1px solid #1a1d29}.alt::before{content:"";position:absolute;left:10%;right:10%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(110,125,255,.55),rgba(255,140,110,.35),transparent)}
+.btn{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--ln);background:var(--p2);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;font-weight:600;white-space:nowrap;transition:transform .25s,border-color .25s,background-position .6s}
+.btn:hover{transform:translateY(-2px);border-color:#4a5170}
+.btn.pri{background:var(--g);border:0;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.btn.pri:hover{background:#4657ff}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.mu{color:var(--mu)}.sm{font-size:14px}.tag{font-size:13px;color:var(--dim)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 38%),var(--p);border:1px solid var(--ln);border-radius:20px;backdrop-filter:blur(10px)}
+.bd{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font:700 11px "Mona Sans";box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.sk{background:linear-gradient(90deg,var(--p2),#2a3044,var(--p2));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px}
+@keyframes sk{to{background-position:-200% 0}}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,a,[role=option],summary{cursor:pointer}.btn:active,.pill:active,.tok:active{transform:translateY(0) scale(.97)}.btn:disabled:active{transform:none}
+.spn{display:inline-flex;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+.dd{position:relative}.ddb{min-height:44px;border-radius:999px;border:1px solid var(--ln);background:var(--p2);padding:0 12px 0 10px;font-weight:600;display:flex;align-items:center;gap:8px;width:100%;transition:border-color .2s,background .2s}.ddb:hover{border-color:#4a5170}.ddb[aria-expanded=true]{border-color:#8fa0ff}.ddb .ddt{flex:1;text-align:left;white-space:nowrap}
+.ddl{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:100%;max-height:280px;overflow:auto;margin:0;padding:6px;list-style:none;background:#171a25;border:1px solid var(--ln);border-radius:14px;box-shadow:0 20px 40px -12px rgba(0,0,0,.7);animation:vi .18s ease}
+.ddl li{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;white-space:nowrap}.ddl li span{flex:1}.ddl li:hover,.ddl li:focus{background:var(--p2);outline:none}.ddl li:focus-visible{outline:2px solid #8fa0ff;outline-offset:-2px}.ddl li[aria-selected=true]{color:#c9d1ff}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 32px))}
+.toast{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:14px;border-radius:14px;background:#171a25;border:1px solid var(--ln);box-shadow:0 20px 40px -12px rgba(0,0,0,.7);animation:vi .3s ease;font-size:14px;transition:opacity .25s,transform .25s}
+.modebar{text-align:center;font-size:12.5px;padding:6px 14px;background:rgba(51,70,255,.18);border-top:1px solid rgba(255,255,255,.08);color:#c9d1ff}
+.tok[aria-disabled=true]{opacity:.5}.ddl li[aria-disabled=true]{opacity:.5}
+.toast.out{opacity:0;transform:translateY(8px)}.toast .tb{display:flex;flex-direction:column;gap:2px}.toast .tb span{color:var(--mu)}.toast .ta{color:#c9d1ff;font-weight:600;margin-top:4px}
+.toast .ti{display:flex}.toast.ok .ti{color:var(--ok)}.toast.err .ti{color:var(--bad)}.toast.info .ti{color:#8fa0ff}.toast.err{border-color:#5a2a2a}
+.tx{background:none;border:0;color:var(--dim);width:32px;height:32px;display:grid;place-items:center;border-radius:8px;margin:-6px -6px 0 0}.tx:hover{color:var(--ink);background:var(--p2)}
+.cpy{background:none;border:0;color:var(--mu);width:28px;height:28px;display:inline-grid;place-items:center;border-radius:8px;vertical-align:middle}.cpy:hover{color:var(--ink);background:var(--p2)}
+.wopt{width:100%;justify-content:flex-start;margin-bottom:8px}.wopt .tag{margin-left:auto}.wrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+@media(max-width:600px){#toasts{left:16px;right:16px;width:auto}}
+
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="-4 -4 108 108"><path fill="currentColor" d="M6 26A20 20 0 0 1 26 6H48V31A17 17 0 0 0 31 48H6Z M94 26A20 20 0 0 0 74 6H52V31A17 17 0 0 1 69 48H94Z M6 74A20 20 0 0 0 26 94H48V69A17 17 0 0 1 31 52H6Z M94 52V82L100 100L82 94H52V69A17 17 0 0 0 69 52Z M50 36Q52 48 64 50Q52 52 50 64Q48 52 36 50Q48 48 50 36Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}.top.sc{background:rgba(11,12,18,.7);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px var(--edge);max-width:none}
+:root{--edge:clamp(20px,5vw,96px)}
+.hb{padding-left:var(--edge)!important;padding-right:var(--edge)!important}.hb .wrap{max-width:none;padding-inline:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 24px "Mona Sans";letter-spacing:-1px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:#fff;}.logo svg{width:22px;height:22px}
+@keyframes sh{to{background-position:250% 0}}
+.nav{display:flex;gap:2px;justify-content:center;overflow-x:auto}.nav a{padding:10px 13px;border-radius:10px;text-decoration:none;color:rgba(255,255,255,.88);font-weight:540;font-size:14.5px;letter-spacing:-.02em;white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}.nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.right{display:flex;gap:10px;align-items:center;justify-content:flex-end}.right .ca{display:none}.right .btn{min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:-.01em}.ca{font-size:13px;color:var(--dim);border:1px dashed var(--ln);border-radius:999px;padding:8px 12px;white-space:nowrap}
+@media(max-width:860px){.top .wrap{grid-template-columns:1fr auto;padding:12px 16px;row-gap:6px}.nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;margin:0 -6px}.ca{display:none}}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#home" aria-label="Qift home"><i><svg><use href="#mk"/></svg></i>qift</a>
+<nav class="nav" aria-label="Main">
+<a href="#app" data-r="app">Swap</a><a href="#boxes" data-r="boxes">Boxes</a><a href="#codes" data-r="codes">My codes</a><a href="#verify" data-r="verify">Verify</a><a href="#proof" data-r="proof">Proof</a><a href="#fees" data-r="fees">Fees</a>
+</nav>
+<div class="right"><span class="ca" id="cachip"></span><button class="btn pri" id="conn">Connect wallet</button></div>
+</div>
+</header>
+
+<main id="v-home">
+<style>
+.hb{overflow:hidden;isolation:isolate;margin-top:calc(-1 * var(--hh,65px));padding-top:calc(var(--hh,65px) + clamp(48px,7vw,104px));padding-bottom:clamp(120px,14vw,220px);background:#0b0c12}
+.wall{position:absolute;top:var(--hh,65px);bottom:0;right:0;width:54%;overflow:hidden;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,transparent,#000 90px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,transparent,#000 90px);mask-composite:intersect}
+@media (min-width:901px) and (max-width:1200px){.wall{width:46%}}
+@media (min-width:1800px){.wall{width:60%}}
+.wplane{position:absolute;left:50%;top:50%;display:flex;gap:26px;transform:translate(-50%,-50%) perspective(1400px) rotateX(38deg) rotateY(-8deg) rotateZ(-28deg);transform-style:preserve-3d}
+.wcol{display:flex;flex-direction:column;gap:26px;width:260px;animation:wup 70s linear infinite}.wcol:nth-child(even){animation-direction:reverse;margin-top:-140px}
+.wall .gcd{position:relative;left:auto;top:auto;width:100%;margin:0;transform:none;animation:none;flex:none}
+.wall .gcd .fc{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 30px 40px -24px rgba(0,0,0,.9)}
+.wall .gcd .nm{font-size:15px}.wall .gcd .nm small{font-size:11px}.wall .gcd .v{font-size:34px}.wall .gcd .cd{font-size:11px}.wall .gcd .qm{font-size:13px}.wall .gcd .qm svg{width:17px;height:17px}
+@keyframes wup{to{transform:translateY(-50%)}}
+.hero .art{display:none}
+@media (max-width:900px){.wall{position:relative;width:auto;height:360px;width:100vw;margin:28px 0 0 calc(50% - 50vw);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent)}.wplane{transform:translate(-50%,-50%) perspective(1200px) rotateX(38deg) rotateZ(-28deg) scale(.8)}.hb{padding-bottom:24px}}
+
+.hb .mu{color:rgba(255,255,255,.86)}
+.hb .btn:not(.pri){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(8px)}.hb .btn:not(.pri):hover{background:rgba(255,255,255,.26)}
+.hb .btn.pri{background:#fff;color:#0b0e26;box-shadow:none}.hb .btn.pri:hover{background:#e9ebf5}
+.hb .cabar{background:rgba(10,12,34,.62);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.82);backdrop-filter:blur(10px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,6vw,82px);letter-spacing:-.04em;font-stretch:110%;line-height:.98}
+.hero h1 span{color:#ffb595}@keyframes foil{to{background-position:100% 0}}
+.hero p{font-size:19px;max-width:25em}.hero>div:first-child{max-width:600px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cabar{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:14px;padding:8px 8px 8px 14px;margin-top:22px;max-width:460px;font-size:14px;color:var(--mu);background:var(--p)}
+.art{position:relative;aspect-ratio:1/1;perspective:1200px}
+
+@keyframes rot{to{transform:rotate(360deg)}}
+.fan{position:absolute;inset:0;z-index:1;animation:bobf 8s ease-in-out infinite}
+@keyframes bobf{50%{transform:translateY(-10px)}}
+.gcd{position:absolute;left:50%;top:36%;width:52%;margin-left:-26%;aspect-ratio:1.586/1;transform-origin:50% 190%;transform:rotate(var(--r));transform-style:preserve-3d;animation:sway 7s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) + 1.5deg)) translateY(-8px)}}
+.gcd.front{animation:spf 11s ease-in-out infinite}
+@keyframes spf{0%,58%,100%{transform:rotate(0) translateY(0) rotateY(0)}30%{transform:rotate(0) translateY(-10px) rotateY(0)}79%{transform:rotate(0) translateY(-22px) rotateY(180deg)}99.9%{transform:rotate(0) translateY(0) rotateY(360deg)}}
+.gcd .fc,.gcd .bk{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 1px 0 rgba(0,0,0,.35),0 10px 22px -14px rgba(0,0,0,.55);padding:7% 7.5%;display:flex;flex-direction:column;justify-content:space-between}
+.gcd .fc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px);pointer-events:none}
+.gcd .fc::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);animation:glc 6s ease-in-out infinite;animation-delay:var(--d);pointer-events:none}
+@keyframes glc{0%{transform:translateX(-40%)}55%,100%{transform:translateX(40%)}}
+.gcd .t{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.gcd .lg{width:clamp(30px,4.2vw,48px);height:clamp(30px,4.2vw,48px)}.gcd .lg svg{width:100%;height:100%}
+.gcd .nm{font:600 clamp(12px,1.25vw,16px) "Mona Sans";text-align:right;line-height:1.2}.gcd .nm small{display:block;font:500 clamp(10px,.9vw,12px) "Mona Sans";opacity:.75}
+.gcd .b{display:flex;justify-content:space-between;align-items:flex-end;position:relative;gap:8px}
+.gcd .v{font:700 clamp(22px,3vw,38px) "Mona Sans";letter-spacing:-.03em;line-height:1}
+.gcd .cd{font:600 clamp(10px,.95vw,13px) "Geist Mono",ui-monospace,Menlo,monospace;opacity:.8;margin-top:4px;letter-spacing:.08em;white-space:nowrap}
+.gcd .qm{display:flex;align-items:center;gap:5px;font:700 clamp(11px,1.1vw,14px) "Mona Sans";opacity:.9}.gcd .qm svg{width:clamp(14px,1.5vw,20px);height:clamp(14px,1.5vw,20px)}
+.gcd .holo{position:absolute;right:7.5%;top:42%;width:16%;aspect-ratio:1.3;border-radius:5px;background:var(--foil);background-size:200% 100%;opacity:.9;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -6px 0 rgba(0,0,0,.08)}
+.gcd .bk{transform:rotateY(180deg);align-items:center;justify-content:center;gap:6px;color:#fff;background:var(--metal),radial-gradient(120% 100% at 30% 0%,#5868ff,#2a37d6 45%,#121863)}.gcd .bk svg{width:30%;height:auto;aspect-ratio:1}
+.strip{overflow:hidden;border-block:1px solid var(--ln);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq{display:flex;gap:28px;width:max-content;animation:mq 40s linear infinite}.mq span{display:flex;gap:10px;align-items:center;color:var(--mu);font-weight:500;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.art{aspect-ratio:1.25/1;max-height:380px;margin-inline:auto;width:100%;max-width:520px}}
+</style>
+<section class="band hb"><div class="wrap hero">
+<div>
+<h1>Spend any token<br><span>Open once</span></h1>
+<p class="mu">Swap SOL, USDC or any Solana token Jupiter can route into gift codes for Steam, Amazon, PlayStation, Apple and more<br>Every code is sealed to your wallet, and only you can reveal it</p>
+<div class="row" style="margin-top:28px"><a class="btn pri" href="#app" style="min-height:52px;padding:0 28px;font-size:17px">Swap to a gift card</a><a class="btn" href="#boxes" style="min-height:52px">Open a box</a></div>
+<div class="cabar" id="cabar"></div>
+</div>
+<div class="art" aria-hidden="true"><div class="fan" id="fan"></div></div>
+</div><div class="wall" aria-hidden="true"><div class="wplane" id="wall"></div></div></section>
+<div class="strip" aria-label="Gift cards available"><div class="mq" id="mq"></div></div>
+
+<style>
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:24px}
+.tok{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--p);border:1px solid var(--ln);cursor:pointer;text-align:left;min-height:56px;transition:transform .25s,border-color .25s,background .25s}
+.tok:hover{transform:translateY(-3px);border-color:#4a5170}.tok[aria-pressed=true]{border-color:#8fa0ff;background:var(--p2)}
+.dot{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 11px "Mona Sans";color:#0b0c12;object-fit:cover;background:#1e2230}.dot.sm2{width:22px;height:22px}
+.tok b{display:block;font-size:15px;color:var(--ink)}.tok span{font-size:13px;color:var(--dim)}
+</style>
+<section class="band alt"><div class="wrap rv">
+<h2>Pay with what you already hold</h2>
+<p class="mu">Any token Jupiter can route, pick one to price your card <span class="tag" id="pxnote">· live prices from Jupiter</span></p>
+<div class="tg" id="tgrid"></div>
+</div></section>
+
+<style>
+.qt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.lab{font-size:14px;color:var(--mu);margin:18px 0 8px}.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--p);cursor:pointer;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:background .2s,color .2s,border-color .2s}
+.pill .bd{width:22px;height:22px;border-radius:6px;font-size:9px}
+.pill[aria-pressed=true]{background:var(--ink);color:#0b0c12;border-color:var(--ink)}
+.rc{padding:24px;position:relative;overflow:hidden}.rc::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--foil)}
+.rc h3{margin-bottom:14px}
+.rr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--ln);font-size:15px}.rr span:last-child{white-space:nowrap;text-align:right}
+.rr.big{border:0;font:600 22px "Mona Sans";padding-top:16px}
+</style>
+<section class="band" id="s-quote"><div class="wrap rv">
+<h2>Price a gift card</h2>
+<div class="qt">
+<div>
+<div class="lab">Gift card</div><div class="pills" id="hbrand"></div>
+<div class="lab">Card value</div><div class="pills" id="hval"></div>
+<div class="lab">Paying with</div><div class="pills" id="htok"></div>
+</div>
+<div class="card rc"><h3>Your quote</h3><div id="hrc"></div><a class="btn pri" href="#app" style="width:100%;margin-top:18px">Swap this</a></div>
+</div>
+</div></section>
+
+<style>
+.bx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.box{padding:20px;display:flex;flex-direction:column;gap:12px;transition:transform .35s,border-color .35s}.box:hover{transform:translateY(-6px);border-color:#4a5170}
+.art2{height:120px;border-radius:14px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.art2 .bd{width:56px;height:56px;border-radius:16px;font-size:18px;animation:bob 4s ease-in-out infinite;position:relative}
+.art2::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-100%);animation:gl 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}@keyframes gl{60%,100%{transform:translateX(100%)}}
+.odd{display:grid;grid-template-columns:44px 1fr 38px;gap:8px;align-items:center;font-size:13px;color:var(--mu)}
+.odd i{height:6px;border-radius:9px;background:var(--p2);overflow:hidden}.odd i b{display:block;height:100%;background:linear-gradient(90deg,#3346ff,#8d99ff)}
+</style>
+<section class="band alt"><div class="wrap rv">
+<div class="row" style="justify-content:space-between"><h2>Superposition boxes</h2><a class="btn" href="#boxes">See all boxes</a></div>
+<p class="mu">A box holds every value at once until you open it, the odds are public and the draw uses randomness anyone can check</p>
+<div class="bx" id="hbox"></div>
+</div></section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pt{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--ln)}
+.pt i{width:40px;height:40px;border-radius:12px;background:var(--p2);display:grid;place-items:center}
+.demo{padding:22px}.hex{font:13px/1.5 "Geist Mono",ui-monospace,Menlo,monospace;color:var(--mu);background:rgba(11,12,18,.8);border-radius:12px;padding:12px;overflow-wrap:anywhere;min-height:64px;margin:10px 0;transition:color .3s}
+.lnk{background:none;border:0;padding:0;color:#9aa6ff;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.lnk:hover{color:#fff}.st{font-weight:600}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}
+@media(max-width:860px){.tr,.qt{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap tr rv">
+<div>
+<h2>Codes only your wallet can open</h2>
+<div class="pt"><i><svg class="ic" width="20" height="20" style="color:#8fa0ff" aria-hidden="true"><use href="#i-lock"/></svg></i><div><h3>Sealed to your wallet</h3><p class="mu sm" style="margin:6px 0 0">Each code is encrypted for your browser with ML-KEM, a post-quantum standard, and Qift's servers never store it in plain text</p></div></div>
+<div class="pt"><i><svg class="ic" width="20" height="20" style="color:#8fa0ff" aria-hidden="true"><use href="#i-clock"/></svg></i><div><h3>Measure once</h3><p class="mu sm" style="margin:6px 0 0">Revealing a code is logged on your signed receipt, so anyone you gift it to can check it was never opened</p></div></div>
+<div class="pt"><i><svg class="ic" width="20" height="20" style="color:#8fa0ff" aria-hidden="true"><use href="#i-shield"/></svg></i><div><h3>Signed receipts</h3><p class="mu sm" style="margin:6px 0 0">Every purchase is signed with ML-DSA, paste a receipt into Verify and your own browser checks it</p></div></div>
+</div>
+<div class="card demo">
+<h3>Try it: seal a code</h3>
+<p class="mu sm">Seal a sample code, then flip one bit and watch verification fail <span class="tag">· this runs real ML-KEM-768 and ML-DSA-65 in your browser</span></p>
+<div class="row"><button class="btn pri" data-act="seal">Seal a sample code</button><button class="btn" data-act="flip" disabled id="flipb">Flip one bit</button></div>
+<div class="hex" id="dhex">Nothing sealed yet</div>
+<div class="st" id="dst" aria-live="polite"></div>
+</div>
+</div></section>
+
+<style>.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}.three .card{padding:24px;transition:transform .35s}.three .card:hover{transform:translateY(-4px)}.three .n{font:700 40px "Mona Sans";color:var(--ink)}</style>
+<section class="band alt"><div class="wrap rv">
+<h2>How it works</h2>
+<div class="three">
+<div class="card"><h3>Pick a token</h3><p class="mu sm">Use anything in your wallet, Jupiter routes it to USDC in the same transaction</p></div>
+<div class="card"><h3>Pick a card</h3><p class="mu sm">Steam, Amazon, PlayStation and more, from $10 to $100, the quote shows every fee before you sign</p></div>
+<div class="card"><h3>Sign once</h3><p class="mu sm">One wallet prompt, then your code lands sealed in My codes with a signed receipt</p></div>
+</div>
+</div></section>
+
+<section class="band" id="fees"><div class="wrap rv">
+<h2>Fees</h2><p class="mu">Swap fees can buy back $QIFT, and every buyback is listed under Proof with its transaction</p>
+<div class="three">
+<div class="card"><p class="mu sm">Swap fee</p><div class="n">1.5%</div><p class="mu sm">On the card value, plus the Solana network fee and Jupiter price impact for non-SOL tokens</p></div>
+<div class="card"><p class="mu sm">Holder discount</p><div class="n">to 0.5%</div><p class="mu sm">Hold 100K $QIFT for 1.25%, 1M for 1%, 10M for 0.5%, checked from your wallet at quote time</p></div>
+<div class="card"><p class="mu sm">Superposition boxes</p><div class="n">$25</div><p class="mu sm">Each box pays $10 to $100 in gift value with an average payout of $25. The price is what the supplier charges for those cards on average, and the swap fee is added on top</p></div>
+</div>
+</div></section>
+
+<style>.faq details{border-bottom:1px solid var(--ln);padding:18px 0}.faq summary{cursor:pointer;font:600 18px "Mona Sans";min-height:28px}.faq p{color:var(--mu);margin:10px 0 0;max-width:62em}.faq details[open] p{animation:fd .4s ease}@keyframes fd{from{opacity:0;transform:translateY(-6px)}}</style>
+<section class="band alt"><div class="wrap rv">
+<h2>Who delivers the codes</h2>
+<p class="mu" style="max-width:62em">Codes come from <span id="supname">our gift card supplier</span>, bought the moment your payment lands, and the swap and payment happen in your own wallet<br><span id="modenote"></span></p>
+<div class="faq" style="margin-top:20px">
+<details><summary>Which tokens can I pay with?</summary><p>SOL, USDC and the top memecoins are in the list. For anything else press "Pay with any other Solana token" and paste its mint address: if Jupiter can swap it to USDC with enough liquidity, you can pay with it</p></details>
+<details><summary>Which gift cards are there?</summary><p>Steam, Amazon, PlayStation, Apple, Xbox, Nintendo eShop, Google Play, Netflix, Spotify, Roblox, Uber, Airbnb, DoorDash and Starbucks. The list comes live from the supplier, so a brand only shows when it can be delivered</p></details>
+<details><summary>What does "measure once" mean?</summary><p>Your code stays sealed until you press Reveal, and the reveal is recorded on your receipt so anyone you gift it to can check it was never opened</p></details>
+<details><summary>Who else can see my code?</summary><p>The supplier issues the code and emails a delivery copy to Qift's order inbox, which is used only for support. Qift's servers seal the code to your wallet as soon as it arrives and keep no plain copy</p></details>
+<details><summary>Is this quantum-proof?</summary><p>The code and receipt use post-quantum algorithms (ML-KEM and ML-DSA), your Solana wallet itself still uses today's signatures</p></details>
+<details><summary>What if a swap fails?</summary><p>If the payment doesn't land, nothing is charged and your tokens stay in your wallet. If the supplier can't deliver after you paid, the amount you paid is sent back to the same wallet, and My codes shows the refund with its transaction</p></details>
+<details><summary>What do $QIFT holders get?</summary><p>Lower swap fees, from 1.5% down to 0.5% depending on how much you hold, checked from your wallet at every quote. Buybacks from swap fees are listed under Proof</p></details>
+</div>
+</div></section>
+
+<style>.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px}.pf .card{padding:22px}.pf .n{font:700 36px "Mona Sans";color:var(--ink)}.pl{margin-top:18px}.pl a{color:#9aa6ff}.pl table{width:100%;border-collapse:collapse;font-size:14px}.pl td,.pl th{padding:10px 8px;border-top:1px solid var(--ln);text-align:left}.pl th{color:var(--dim);font-weight:500;font-size:13px;border-top:0}.mono{font-family:"Geist Mono",monospace;font-size:13px}#proof,#fees{scroll-margin-top:110px}</style>
+<section class="band" id="proof"><div class="wrap rv">
+<h2>Proof</h2>
+<p class="mu" style="max-width:62em" id="pf-intro">Live numbers from this server. Every payment below is a Solana transaction you can open on Solscan, and every code comes with a receipt anyone can check on Verify</p>
+<div class="pf">
+<div class="card"><p class="mu sm">Cards delivered</p><div class="n" id="pf-n">—</div><p class="mu sm" id="pf-v">Gift value —</p></div>
+<div class="card"><p class="mu sm">Payments go to</p><div class="mono" id="pf-t" style="margin:10px 0;overflow-wrap:anywhere">—</div><p class="mu sm">The Qift treasury wallet, open it on Solscan</p></div>
+<div class="card"><p class="mu sm">Receipt signing key</p><div class="mono" id="pf-k" style="margin:10px 0;overflow-wrap:anywhere">—</div><p class="mu sm">ML-DSA-65, Verify checks every receipt against it</p></div>
+<div class="card"><p class="mu sm">Source code</p><div id="pf-s" style="margin:10px 0">—</div><p class="mu sm">Read exactly what this site runs</p></div>
+</div>
+<div class="pl card" style="padding:18px 20px"><h3 style="margin-bottom:6px">Latest delivered cards</h3><div id="pf-r"><p class="mu sm">Loading</p></div></div>
+<div class="pl card" style="padding:18px 20px" id="pf-bbw" hidden><h3 style="margin-bottom:6px">$QIFT buybacks</h3><div id="pf-bb"></div></div>
+</div></section>
+
+<section class="band" style="text-align:center"><div class="wrap rv">
+<h2>Your bags, in superposition</h2>
+<div class="row" style="justify-content:center;margin-top:24px"><a class="btn pri" href="#app" style="min-height:52px;padding:0 28px">Swap to a gift card</a><a class="btn" href="#verify" style="min-height:52px">Verify a receipt</a></div>
+</div></section>
+</main>
+
+<style>
+.view{display:none;animation:vi .5s cubic-bezier(.2,.7,.2,1)}@keyframes vi{from{opacity:0;transform:translateY(12px)}}
+.app{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:24px;align-items:start;justify-content:center;max-width:1080px;margin:0 auto}
+.sw{padding:16px;position:relative;border-color:#2c3580}
+.sw h1{font-size:22px;padding:6px 6px 12px}
+.empty{text-align:center;padding:48px 16px}
+.leg{background:rgba(11,12,18,.7);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.leg .l1{display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}
+.leg .l2{display:flex;gap:10px;align-items:center;margin-top:8px}
+.amt{flex:1;font:600 30px "Mona Sans";width:100%}
+.flip{display:grid;place-items:center;margin:-10px auto;position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:#171a25;border:1px solid var(--ln)}
+.det{padding:6px 6px 2px;font-size:14px}.det .rr{font-size:14px}
+.go{width:100%;min-height:56px;font-size:17px;margin-top:12px;border-radius:16px}
+.feed{padding:18px}.fi{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px;animation:vi .6s both}
+@media(max-width:860px){.app{grid-template-columns:1fr}}
+</style>
+<main id="v-app" class="view band" style="padding-top:28px">
+<div class="app">
+<section class="card sw" aria-labelledby="swt">
+<h1 id="swt">Swap to a gift card</h1>
+<div class="leg"><div class="l1"><span>You pay</span><span id="bal">Balance: connect wallet</span></div>
+<div class="l2"><output class="amt" id="pay">0</output><div class="dd" id="dd-tok" style="flex:none;min-width:150px"></div></div>
+<div class="l1" style="margin-top:6px"><span id="payusd">$0.00</span><button class="btn" id="maxb" style="min-height:32px;padding:0 10px;font-size:13px" disabled>Use max card</button></div><p class="tag" style="margin:10px 0 0"><button class="lnk" data-act="other">Pay with any other Solana token</button></p></div>
+<div class="flip" aria-hidden="true"><svg class="ic" width="16" height="16"><use href="#i-arrow"/></svg></div>
+<div class="leg"><div class="l1"><span>You get</span><span id="gbadge"></span></div>
+<div class="l2"><div class="dd" id="dd-brand" style="flex:1"></div><div class="dd" id="dd-val" style="flex:none;min-width:104px"></div></div></div>
+<div class="det" id="adet"></div>
+<button class="btn pri go" id="gob">Connect wallet</button>
+<p class="tag" id="ahint" aria-live="polite" style="margin:10px 4px 0;min-height:1em"></p>
+</section>
+<aside class="card feed" aria-labelledby="ft"><h3 id="ft">Your recent swaps</h3><p class="tag" style="margin:4px 0 6px">From this wallet</p><div id="feed"></div></aside>
+</div>
+</main>
+
+<main id="v-boxes" class="view band" style="padding-top:28px"><div class="wrap">
+<h1 style="font-size:clamp(32px,4vw,48px)">Superposition boxes</h1>
+<p class="mu">Pay $25, get a gift card worth $10 to $100, paid with your selected token (<b id="btok">SOL</b>)</p>
+<div class="bx" id="abox"></div>
+</div></main>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-align:left;color:var(--dim);font-weight:500;font-size:13px;padding:10px}.tbl td{padding:14px 10px;border-top:1px solid var(--ln);vertical-align:middle}
+.tbl td.r{text-align:right;white-space:nowrap}.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--p2);white-space:nowrap}.chip.on{background:#10301f;color:var(--ok)}
+.code{font:600 16px "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em}.code.new{animation:col .9s ease}@keyframes col{0%{filter:blur(8px);opacity:0}100%{filter:none;opacity:1}}
+.cb{display:flex;gap:12px;align-items:center}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px 0;border-top:1px solid var(--ln)}.tbl td{border:0;padding:2px 0}.tbl td.code{grid-column:1/-1;order:3;padding:6px 0;word-break:break-all}.tbl td.r:last-child{grid-column:1/-1;text-align:left;order:4}}
+</style>
+<main id="v-codes" class="view band" style="padding-top:28px"><div class="wrap">
+<div class="row" style="justify-content:space-between"><h1 style="font-size:clamp(32px,4vw,48px)">My codes</h1><a class="btn pri" href="#app">New swap</a></div>
+<div class="card" style="margin-top:20px;padding:8px 16px" id="clist"></div>
+</div></main>
+
+<main id="v-verify" class="view band" style="padding-top:28px"><div class="wrap" style="max-width:760px">
+<h1 style="font-size:clamp(32px,4vw,48px)">Verify a receipt</h1>
+<p class="mu">Paste a Qift receipt, your browser checks its ML-DSA signature and asks Qift whether the code was already revealed</p>
+<label for="vin" class="lab" style="display:block">Receipt</label>
+<textarea id="vin" rows="8" style="width:100%;font:14px "Geist Mono",ui-monospace,Menlo,monospace;background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:14px"></textarea>
+<div class="row" style="margin-top:12px"><button class="btn pri" data-act="verify">Verify</button><button class="btn" data-act="last">Use my latest receipt</button></div>
+<div class="card" style="margin-top:18px;padding:18px" id="vout" aria-live="polite"><p class="mu" style="margin:0">Results show here</p></div>
+</div></main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(5,6,10,.75);backdrop-filter:blur(6px);display:none;place-items:center;z-index:50;padding:16px}.modal.on{display:grid}
+.mb{max-width:420px;width:100%;padding:28px;text-align:center;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{transform:scale(.9);opacity:0}}
+.spin{font:700 64px "Mona Sans";margin:18px 0;filter:blur(4px);transition:filter .5s,transform .5s}.spin.done{filter:none;transform:scale(1.08);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<div class="modal" id="mod" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card mb"><h3 id="mt">Opening box</h3><div class="spin" id="mspin">$?</div><p class="mu sm" id="mtx">Every value at once</p><button class="btn pri" id="mclose" style="width:100%;margin-top:10px" hidden>Go to my codes</button><button class="btn" id="mx" style="width:100%;margin-top:10px">Close</button></div></div>
+
+<div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="card mb" style="text-align:left"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h3 id="dt">Connect a wallet</h3><button class="tx" data-act="dx" aria-label="Close"><svg class="ic" width="20" height="20"><use href="#i-x"/></svg></button></div><div id="db"></div></div></div>
+<div id="toasts" aria-live="polite"></div>
+<footer class="band" style="border-top:1px solid var(--ln);padding-block:28px"><div class="wrap row" style="justify-content:space-between"><a class="logo" href="#home" style="font-size:20px"><i><svg><use href="#mk"/></svg></i>qift</a><span class="tag"><span id="foot"></span> · not financial advice · brand names belong to their owners</span></div></footer>
+
+<script src="/logos.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
